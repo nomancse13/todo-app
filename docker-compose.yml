@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_todo
+    restart: always
+    environment:
+      MYSQL_DB_HOST=b0gazsa7wkrrcicn4igp-mysql.services.clever-cloud.com
+      MYSQL_DB_PORT=3306
+      MYSQL_DB_USER=u573miwjukggzrhm
+      MYSQL_DB_PASSWORD=QJYghn2FiH2LrhFMzLPA
+      MYSQL_DB=b0gazsa7wkrrcicn4igp
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  adminer:
+    image: adminer
+    container_name: adminer_todo
+    restart: always
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:
